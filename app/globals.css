@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- Core Palette --- */
+  --cream: #F5EBDD;
+  --warm-beige: #E8D8C3;
+  --deep-brown: #3D2B1F;
+  --gold: #B8863B;
+  --espresso: #2B1B14;
+  --border-gold: #D8B16A;
+
+  /* --- Functional Colors (Light Mode) --- */
+  --background: var(--cream);
+  --foreground: var(--deep-brown);
+  
+  /* --- Glass & UI Elements --- */
+  /* Semi-transparent versions of your colors for blur effects */
+  --glass-bg: rgba(245, 235, 221, 0.7); /* Cream with opacity */
+  --glass-border: rgba(216, 177, 106, 0.3); /* Border Gold with opacity */
+  --card-bg: rgba(255, 255, 255, 0.6);
 }
 
 @theme inline {
+  /* Map Custom Colors */
+  --color-cream: var(--cream);
+  --color-warm-beige: var(--warm-beige);
+  --color-deep-brown: var(--deep-brown);
+  --color-gold: var(--gold);
+  --color-espresso: var(--espresso);
+  --color-border-gold: var(--border-gold);
+  
+  /* Map UI Utilities */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-card-bg: var(--card-bg);
+
+  /* --- Premium Font Stack --- */
+  /* 
+     'Inter' is often used as a web-safe alternative to San Francisco if you don't want system fonts.
+     But for true Apple feel, we stick to system-ui but optimize the settings below.
+  */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* Dark Mode Overrides */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--espresso);
+    --foreground: var(--cream);
+    
+    /* Dark mode glass needs darker transparency */
+    --glass-bg: rgba(43, 27, 20, 0.7); 
+    --glass-border: rgba(216, 177, 106, 0.15);
+    --card-bg: rgba(61, 43, 31, 0.4);
   }
+}
+
+/* --- Global Resets & Polish --- */
+html {
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  
+  /* CRITICAL: Apple-style Text Rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
+}
+
+/* --- Premium Selection Color --- */
+/* Makes highlighted text match your brand gold */
+::selection {
+  background-color: var(--gold);
+  color: white;
+}
+
+/* --- Focus Rings for Accessibility & Style --- */
+/* Replaces default blue outline with a subtle gold ring */
+*:focus-visible {
+  outline: none;
+  ring: 2px solid var(--gold);
+  ring-offset: 2px;
+  ring-offset-color: var(--background);
+}
+
+/* --- Scrollbar Styling (Webkit) --- */
+/* Makes scrollbars thin and elegant */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--warm-beige);
+  border-radius: 20px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gold);
 }
